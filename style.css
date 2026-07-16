@@ -1,152 +1,176 @@
+/* Google Fonts are loaded in index.html */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background: linear-gradient(135deg,#0f0f0f,#3b0764,#7e22ce);
-    color:white;
-    text-align:center;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#FFF8F0,#F9E7C8,#E8C77A);
+    color:#3a3127;
     overflow-x:hidden;
     min-height:100vh;
 }
 
-.hero{
-    height:100vh;
+.overlay{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#ffffff88,transparent 50%);
+    pointer-events:none;
+}
+
+.container{
+    min-height:100vh;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    padding:20px;
+    text-align:center;
+    padding:30px;
 }
 
-h1{
-    font-size:3rem;
-    animation:glow 2s infinite alternate;
+.container h3{
+    font-size:22px;
+    letter-spacing:3px;
+    color:#8c6a2d;
 }
 
-h2{
-    margin-top:10px;
-    font-size:2rem;
-}
-
-h3{
-    font-size:2.5rem;
-    color:#ffd700;
+.container h1{
+    font-family:'Great Vibes',cursive;
+    font-size:72px;
+    color:#b8860b;
     margin:15px 0;
 }
 
-.intro{
-    max-width:700px;
-    margin:20px;
+.subtitle{
     font-size:20px;
+    margin-bottom:10px;
+}
+
+.container h2{
+    font-size:28px;
+    margin-bottom:40px;
 }
 
 button{
-    padding:15px 35px;
+    background:#b8860b;
+    color:white;
     border:none;
-    border-radius:40px;
-    background:white;
-    color:#6a11cb;
+    padding:18px 45px;
+    border-radius:50px;
     font-size:20px;
     cursor:pointer;
-    transition:.3s;
-    font-weight:bold;
+    transition:.35s;
+    box-shadow:0 10px 30px rgba(184,134,11,.35);
 }
 
 button:hover{
     transform:scale(1.08);
 }
 
-.hidden{
+#surprise{
     display:none;
+    padding:40px 20px 80px;
 }
 
-#letter{
-    max-width:900px;
-    margin:40px auto;
-    background:rgba(255,255,255,.15);
+.card{
+    max-width:850px;
+    margin:auto;
+    background:rgba(255,255,255,.75);
     backdrop-filter:blur(12px);
-    padding:30px;
-    border-radius:20px;
-    line-height:1.8;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.card h2{
+    color:#b8860b;
+    margin-bottom:25px;
 }
 
 #typing{
-    white-space:pre-line;
+    line-height:2;
     font-size:18px;
-}
-
-.dua{
-    margin-top:30px;
-    font-size:20px;
-    color:#ffe082;
+    white-space:pre-line;
 }
 
 .cake{
-    font-size:90px;
+    text-align:center;
+    font-size:120px;
     margin:40px 0;
     animation:bounce 2s infinite;
 }
 
-@keyframes bounce{
-    50%{
-        transform:translateY(-15px);
-    }
+.end{
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    color:#8c6a2d;
+    margin-bottom:60px;
 }
-
-@keyframes glow{
-    from{
-        text-shadow:0 0 10px white;
-    }
-    to{
-        text-shadow:0 0 30px gold;
-    }
-}
-
-/* Balloons */
 
 .balloon{
     position:fixed;
     bottom:-120px;
     font-size:40px;
     animation:float linear infinite;
-}
-
-@keyframes float{
-    from{
-        transform:translateY(0);
-    }
-    to{
-        transform:translateY(-120vh);
-    }
-}
-
-/* Stars */
-
-.stars{
-    position:fixed;
-    inset:0;
-    background-image:
-    radial-gradient(white 1px,transparent 1px);
-    background-size:40px 40px;
-    opacity:.25;
-    animation:moveStars 60s linear infinite;
     pointer-events:none;
 }
 
-@keyframes moveStars{
-    from{
-        background-position:0 0;
-    }
-    to{
-        background-position:0 1000px;
-    }
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:1;
 }
 
-audio{
-    margin:30px auto;
-    display:block;
-  }
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+@media(max-width:700px){
+
+.container h1{
+font-size:56px;
+}
+
+.container h2{
+font-size:22px;
+}
+
+.subtitle{
+font-size:18px;
+}
+
+button{
+width:90%;
+font-size:18px;
+}
+
+.card{
+padding:20px;
+}
+
+#typing{
+font-size:16px;
+}
+
+.cake{
+font-size:90px;
+}
+
+}
