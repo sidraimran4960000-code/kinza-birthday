@@ -15,9 +15,7 @@ No matter how far apart we are, you will always have a special place in my heart
 
 I miss you so much, and I pray that Allah blesses you with happiness, good health, success, and endless joy.
 
-May every dream in your heart come true.
-
-May Allah always keep you smiling and surrounded by love.
+May all your dreams come true.
 
 Ameen.
 
@@ -27,56 +25,107 @@ Forever your loving sister,
 
 Sidra`;
 
-button.addEventListener("click", () => {
+button.addEventListener("click", openGift);
 
-    // Start music
+function openGift() {
+
     music.play().catch(() => {});
 
-    // Hide welcome screen
     document.querySelector(".container").style.display = "none";
 
-    // Show surprise
     surprise.style.display = "block";
 
-    // Typewriter effect
-    typing.innerHTML = "";
-    let i = 0;
+    startTyping();
 
-    function typeWriter() {
-        if (i < message.length) {
-            typing.innerHTML += message.charAt(i);
-            i++;
-            setTimeout(typeWriter, 35);
+    createBalloons();
+    
+}
+
+function startTyping() {
+
+    typing.innerHTML = "";
+
+    let index = 0;
+
+    function type() {
+
+        if (index < message.length) {
+
+            typing.innerHTML += message.charAt(index);
+
+            index++;
+
+            setTimeout(type, 35);
+
         }
+
     }
 
-    typeWriter();
+    type();
 
-    // Create balloons
-    createBalloons();
-
-    // Simple fireworks
-    fireworks();
-});
+}
 
 function createBalloons() {
 
     const holder = document.getElementById("balloons");
 
-    const emojis = ["🎈", "✨", "💛", "🎉", "❤️"];
+    holder.innerHTML = "";
 
-    for (let i = 0; i < 40; i++) {
+    const emojis = ["🎈","🎉","✨","💛","❤️"];
 
-        const b = document.createElement("div");
+    for (let i = 0; i < 35; i++) {
 
-        b.className = "balloon";
+        const balloon = document.createElement("div");
 
-        b.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.className = "balloon";
 
-        b.style.left = Math.random() * 100 + "%";
+        balloon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
 
-        b.style.animationDuration = (5 + Math.random() * 6) + "s";
+        balloon.style.left = Math.random() * 100 + "%";
 
-        b.style.animationDelay = Math.random() * 4 + "s";
+        balloon.style.fontSize = (25 + Math.random() * 20) + "px";
 
-        b.style.fontSize = (25 + Math.random() * 20
+        balloon.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+        balloon.style.animationDelay = Math.random() * 5 + "s";
+
+        holder.appendChild(balloon);
+
+
+    }
+
+}
+
+function celebration() {
+    const symbols = ["✨", "🎉", "💛", "❤️", "🌸"];
+
+    setInterval(() => {
+
+        const item = document.createElement("div");
+
+        item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.position = "fixed";
+        item.style.left = Math.random() * window.innerWidth + "px";
+        item.style.top = "-30px";
+        item.style.fontSize = (20 + Math.random() * 20) + "px";
+        item.style.pointerEvents = "none";
+        item.style.transition = "transform 5s linear, opacity 5s linear";
+        item.style.zIndex = "9999";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+            item.style.transform = "translateY(" + (window.innerHeight + 100) + "px)";
+            item.style.opacity = "0";
+        }, 50);
+
+        setTimeout(() => {
+            item.remove();
+        }, 5000);
+
+    }, 500);
+}
+
+// Start celebration after opening the gift
+button.addEventListener("click", celebration);
